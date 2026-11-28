@@ -1,0 +1,16 @@
+[project]
+name = "ruuvi-nats-bridge"
+version = "0.1.0"
+description = "ESPHome receiver forwarding RuuviTag readings to NATS over MQTT"
+requires-python = ">=3.15"
+dependencies = ["esphome==2026.11.1"]
+
+[tool.uv]
+package = false
+# esphome pins cryptography 50.0.2 for Intel macOS while its aioesphomeapi
+# caps it below 49 there, so that split cannot resolve. Lock only where it
+# builds: Apple Silicon and the Linux CI runner.
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux'",
+]

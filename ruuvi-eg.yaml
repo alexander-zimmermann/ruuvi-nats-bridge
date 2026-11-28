@@ -1,0 +1,18 @@
+# Ruuvi receiver for the ground floor.
+#
+# One package per tag heard here; a tag belongs to exactly one receiver. A tag
+# that moves to another room gets the new floor and room (and, across floors,
+# the other receiver file), then both receivers are reflashed. The zero MACs
+# are placeholders: such an entry never matches a tag and publishes nothing.
+packages:
+  receiver: !include
+    file: receiver.yaml
+    vars:
+      name: ruuvi-eg
+      board: esp32dev
+  buero: !include
+    file: ruuvitag.yaml
+    vars:
+      mac: "00:00:00:00:00:03"
+      floor: EG
+      room: Büro

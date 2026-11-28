@@ -1,0 +1,53 @@
+# One RuuviTag, included once per tag from a receiver file with
+#   mac:   the tag's MAC address (Ruuvi Station app, sensor settings)
+#   floor: the floor of the room key, e.g. OG
+#   room:  the room of the room key, e.g. Badezimmer-Kinder
+# Each quantity goes to ruuvi/<floor>/<room>/<quantity> as a 60 s average;
+# lares stores it as room `<floor>.<room>`, the key faults.yaml uses.
+sensor:
+  - platform: ruuvitag
+    mac_address: ${mac}
+    temperature:
+      name: ${floor}.${room} temperature
+      state_topic: ruuvi/${floor}/${room}/temperature
+      retain: false
+      accuracy_decimals: 3
+      filters:
+        - throttle_average: 60s
+    humidity:
+      name: ${floor}.${room} humidity
+      state_topic: ruuvi/${floor}/${room}/humidity
+      retain: false
+      accuracy_decimals: 2
+      filters:
+        - throttle_average: 60s
+    pressure:
+      name: ${floor}.${room} pressure
+      state_topic: ruuvi/${floor}/${room}/pressure
+      retain: false
+      accuracy_decimals: 2
+      filters:
+        - throttle_average: 60s
+    battery_voltage:
+      name: ${floor}.${room} battery_voltage
+      state_topic: ruuvi/${floor}/${room}/battery_voltage
+      retain: false
+      accuracy_decimals: 3
+      filters:
+        - throttle_average: 60s
+    # A counter, so the latest value instead of an average
+    movement_counter:
+      name: ${floor}.${room} movement_counter
+      state_topic: ruuvi/${floor}/${room}/movement_counter
+      retain: false
+      filters:
+        - throttle: 60s
+
+  # Signal strength at this receiver, to judge the placement
+  - platform: ble_rssi
+    mac_address: ${mac}
+    name: ${floor}.${room} rssi
+    state_topic: ruuvi/${floor}/${room}/rssi
+    retain: false
+    filters:
+      - throttle_average: 60s

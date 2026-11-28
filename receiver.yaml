@@ -1,0 +1,39 @@
+# Shared by every receiver, included with
+#   name:  the receiver, e.g. ruuvi-og; also its MQTT client id and status topic
+#   board: the PlatformIO board id, esp32dev for an ESP32-DevKitC
+esphome:
+  name: ${name}
+
+esp32:
+  board: ${board}
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+mqtt:
+  broker: mqtt.zimmermann.eu.com
+  port: 1883
+  username: ruuvi
+  password: !secret mqtt_password
+  client_id: ${name}
+  # Online/offline state on ruuvi/<name>/status
+  topic_prefix: ruuvi/${name}
+  discovery: false
+  discover_ip: false
+  log_topic: null
+  publish_nan_as_none: true
+
+esp32_ble_tracker:
+  scan_parameters:
+    # Ruuvi data is in the advertisement itself; no scan requests to the tags
+    active: false

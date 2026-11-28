@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.15"
+
+      # ESPHome keeps the ESP-IDF toolchain in the user cache dir
+      - name: Cache toolchains
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/esphome
+          key: esphome-${{ hashFiles('uv.lock') }}
+          restore-keys: esphome-
+
+      # Placeholders only: CI proves every receiver compiles. The flashed
+      # firmware is built locally, because ESPHome compiles secrets.yaml in.
+      - name: Placeholder secrets
+        run: cp secrets.yaml.example secrets.yaml
+
+      - name: Validate and build
+        run: |
+          for receiver in ruuvi-*.yaml; do
+            uv run esphome config "$receiver" > /dev/null
+            uv run esphome compile "$receiver"
+          done
