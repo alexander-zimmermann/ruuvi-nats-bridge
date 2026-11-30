@@ -13,7 +13,7 @@ packages:
   bad_kinder: !include
     file: ruuvitag.yaml
     vars:
-      mac: "00:00:00:00:00:01"
+      mac: "E4:CA:04:FD:DB:7D"
       floor: OG
       room: Badezimmer-Kinder
   bad_eltern: !include
