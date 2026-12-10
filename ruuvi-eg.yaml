@@ -16,3 +16,9 @@ packages:
       mac: "E2:8F:ED:93:87:27"
       floor: EG
       room: Büro
+  esszimmer: !include
+    file: ruuvitag.yaml
+    vars:
+      mac: "ED:67:D4:C2:7E:D5"
+      floor: EG
+      room: Esszimmer
