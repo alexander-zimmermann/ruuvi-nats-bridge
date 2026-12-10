@@ -13,6 +13,6 @@ packages:
   buero: !include
     file: ruuvitag.yaml
     vars:
-      mac: "00:00:00:00:00:03"
+      mac: "E2:8F:ED:93:87:27"
       floor: EG
       room: Büro
