@@ -19,6 +19,6 @@ packages:
   bad_eltern: !include
     file: ruuvitag.yaml
     vars:
-      mac: "00:00:00:00:00:02"
+      mac: "E4:E8:EE:6C:38:71"
       floor: OG
       room: Badezimmer-Eltern
