@@ -1,0 +1,18 @@
+# Ruuvi receiver 2 of the upper floor.
+#
+# One package per tag heard here; a tag belongs to exactly one receiver, the
+# one on its floor that hears it best. A tag that moves gets the new floor and
+# room, or its entry moves to another receiver file; every changed receiver
+# is reflashed.
+packages:
+  receiver: !include
+    file: receiver.yaml
+    vars:
+      name: ruuvi-og-2
+      board: esp32dev
+  bad_eltern: !include
+    file: ruuvitag.yaml
+    vars:
+      mac: "E4:E8:EE:6C:38:71"
+      floor: OG
+      room: Badezimmer-Eltern

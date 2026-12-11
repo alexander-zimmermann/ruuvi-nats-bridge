@@ -1,5 +1,5 @@
 # Shared by every receiver, included with
-#   name:  the receiver, e.g. ruuvi-og; also its MQTT client id and status topic
+#   name:  the receiver, e.g. ruuvi-og-1; also its MQTT client id and status topic
 #   board: the PlatformIO board id, esp32dev for an ESP32-DevKitC
 esphome:
   name: ${name}
