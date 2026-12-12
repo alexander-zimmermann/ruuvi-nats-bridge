@@ -41,9 +41,9 @@ uv run esphome logs ruuvi-og-1.yaml    # readings and "MQTT connected"
 ```
 
 The same for every other receiver file. Later flashes go over the air with
-`--device <ip>`; the firewall lets TCP 3232 from outside the IoT LAN through
-only while flashing. An S3 or C3 board needs its own `board` id in the
-receiver file.
+`--device <ip>`: the firewall lets the laptop reach TCP 3232 on the
+receivers. That rule must allow the return traffic, or the upload times out.
+An S3 or C3 board needs its own `board` id in the receiver file.
 
 The MQTT password belongs to the NATS user `ruuvi`, sealed in lares under
 `kubernetes/applications/nats/base`. The Wi-Fi is the IoT LAN, where the
